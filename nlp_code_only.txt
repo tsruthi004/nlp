@@ -1,0 +1,707 @@
+
+
+########## CODE FROM ex1nlp.pdf ##########
+
+import nltk
+from nltk.book import *
+
+text1.concordance ("monstrous" ) ##shows occurance with the context
+text1.concordance ("prophet" )
+
+print("Words:" ,len(text2))
+print("Unique Words:" ,len(set(text2)))
+text5.collocations ()
+
+text4.dispersion_plot (["citizens" , "democracy" , "freedom" , "duties" , "America" ])
+text4.dispersion_plot()
+def dispersion_plot(words)
+
+
+phrase1 = "hello"
+phrase2 = "world"
+print(len(phrase1 + phrase2 ))
+print(len(phrase1)+len(phrase2))
+
+sent=['she','sells','she','shells' ,'by','the','sea','shores' ]
+word_sh= [w for w in sent if w.startswith ('sh')]
+print(word_sh)
+word_long = [w for w in sent if len(w) > 4]
+print(word_long )
+
+text9.common_contexts (['artist' ,'bomb'])
+text9.similar ('artist' )
+text9.similar ('bomb')
+
+# import nltk
+# from nltk.book import text1, text2
+text2.dispersion_plot (["Elinor" , "Marianne" , "Edward" , "Willoughby" ])
+from nltk.book import text5
+four_letter_words = sorted(set(w.lower() for w in text5 if len(w) == 4 and w.isalpha ()))
+print(f"Found {len(four_letter_words )} unique four-letter words. Examples:" )
+print(four_letter_words [:20]) # Prints the first 20 examples
+
+def percent(word, text):
+    count = text.count (word)
+    total_words = len(text)
+    percentage = (count / total_words ) * 100
+    return percentage
+print(f"Percentage of 'Elinor': {percent('Elinor' , text2):.4f}%")
+
+
+def vocab_size (text):
+    unique_words = set(text)
+    return len(unique_words )
+# Example usage with text5 (Chat Corpus):
+print(f"Vocabulary size of Chat Corpus: {vocab_size (text5)}")
+
+
+########## CODE FROM nlp2.pdf ##########
+
+import nltk
+from nltk.book import *
+
+sorted(set(text3))
+len(set(text3))
+len(text3) / len(set(text3))
+a=text3.count ("smote")
+b=text5.count ("lol")
+
+def lexical_diversity (text):
+  return len(text) / len(set(text))
+def percentage (count,total):
+  return 100 * count / total
+
+sent1 = ['Call', 'me', 'Ishmael' , '.']
+len(sent1)
+sent2=['The', 'family' , 'of', 'Dashwood' , 'had', 'long','been', 'settled' , 'in', 'Sussex' , '.']
+len(sent2)
+sent3=['In', 'the', 'beginning' , 'God', 'created' , 'the','heaven' , 'and', 'the', 'earth', '.']
+len(sent3)
+sent1+sent2
+sent1.append ("Some")
+print(sent1)
+
+text4[173]
+text4.index ('awaken' )
+text5[16715:16735]
+text6[1600:1625]
+
+sent = ['word1', 'word2', 'word3', 'word4', 'word5','word6', 'word7', 'word8', 'word9', 'word10' ]
+sent[0]
+sent[9]
+sent[:3]
+
+sent = ['word1', 'word2', 'word3', 'word4', 'word5','word6', 'word7', 'word8', 'word9', 'word10' ]
+sent[0] = 'First'
+sent[9] = 'Last'drive/1o2yr3inoebQGwXq31MbAjYLsec-Qx_te#scrollTo=9T8L4GR0Ld1E&printMode=true 2/19
+sent[1:9] = ['Second' , 'Third']
+
+
+import nltk
+from nltk import FreqDist
+from nltk.book import *
+fdist1 = FreqDist (text1)
+print(fdist1)
+fdist1.hapaxes ()
+
+
+from nltk import FreqDist
+four_letter_words = [w.lower() for w in text5 if len(w) == 4 and w.isalpha ()]
+fdist = FreqDist (four_letter_words )
+print(fdist.most_common ())
+fdist.plot (20)
+
+
+#Let’s use a FreqDist to find the 50 most frequent words of Moby Dick.
+vocabulary1 = fdist1.keys ()
+vocabulary1 [:50]
+fdist1['whale']
+fdist1.plot (50, cumulative= True)
+
+
+#longest words
+V = set(text1)
+long_words = [w for w in V if len(w) > 15]
+sorted(long_words )
+
+
+import nltk
+from nltk.book import *
+we = [w for w in text6 if len(w)==7 and w.isalpha ()]
+s=sorted(set(we))
+text6.dispersion_plot (s)
+
+
+saying = ['After', 'all', 'is', 'said', 'and', 'done', 'more', 'is', 'said', 'than', 'done']
+tokens = set(saying)
+tokens = sorted(tokens)
+tokens[-2:]
+
+
+text = [w for w in text5 if w.startswith ('b') and w.isalpha ()]
+s = sorted(set(text))
+print(s)
+
+
+#Counting words is useful, but we can count other things too. For example, we can look at the distri bution of word lengths 
+[len(w) for w in text1]5/26/26, 10:10 PM NLP-123 - Colab
+https://colab.research.google.com/drive/1o2yr3inoebQGwXq31MbAjYLsec-Qx_te#scrollTo=9T8L4GR0Ld1E&printMode=true 3/19
+fdist = FreqDist ([len(w) for w in text1])
+fdist
+fdist.plot ()
+fdist.items ()
+fdist.max()
+fdist[3]
+fdist.freq (3)
+
+
+#Example    Description
+fdist = FreqDist (samples)   #Create a frequency distribution containing the gi ven samples
+fdist.inc (sample)   #Increment the count for this sample
+fdist['monstrous' ]  #Count of the number of times a given sample occur red
+fdist.freq ('monstrous' ) #Frequency of a given sample
+fdist.N()   #Total number of samples
+fdist.keys ()    #The samples sorted in order of decreasing frequen cy
+for sample in fdist:    #Iterate over the samples, in order of decreasing frequency
+fdist.max() Sample #with the greatest count
+fdist.tabulate ()    #Tabulate the frequency distribution
+fdist.plot ()    #Graphical plot of the frequency distribution
+fdist.plot (cumulative= True) #Cumulative plot of the frequency distribution
+fdist1 < fdist2 #Test if samples in fdist1 occur less frequently t han in fdist2
+
+
+phrase = ["hello","natural" ,"language" ,"processing" ]
+phrase.append ("python" )
+print(phrase + phrase )
+print(phrase * 3)
+print(phrase[0])
+print(phrase[1:])
+print(sorted(phrase))
+
+
+
+#####exerxise3
+
+import nltk 
+nltk.download ('gutenberg' ) 
+[nltk_data] Downloading package gutenberg to /root/nltk_data... 
+[nltk_data]   Unzipping corpora/gutenberg.zip. 
+True 
+1. Create a variable ** phrase ** containing a list of words. Review the 
+operations described in the previous chapter, including addition, 
+multiplication, indexing, slicing, and sorting. 
+phrase = ['hello', 'natural' , 'language' , 'processing' ] 
+phrase.append ('python' ) 
+print(phrase + phrase ) 
+print(phrase * 3) 
+print(phrase[0]) 
+print(phrase[1:]) 
+print(sorted(phrase)) 
+
+
+2. Use the corpus module to explore ** austen-persuasion.txt. How many word 
+tokens does this book have? How many word types? 
+** 
+import nltk 
+from nltk.corpus import gutenberg 
+persuasion = gutenberg.words ('austen-persuasion.txt' ) 
+print(len([word for word in persuasion if word.isalpha ()])) 
+print(len(set(word.lower () for word in persuasion if word.isalpha ()))) 
+
+
+3. Use the Brown corpus reader ** nltk.corpus.brown.words() ** or the Web text 
+corpus reader ** nltk.corpus.webtext.words() ** to access some sample text in 
+two different genres. 
+nltk.download ('brown') 
+nltk.download ('webtext' ) 
+nltk.corpus.brown.words () 
+nltk.corpus.webtext.words () 
+
+
+3. Use the Brown corpus reader ** nltk.corpus.brown.words() ** or the Web text 
+corpus reader ** nltk.corpus.webtext.words() ** to access some sample text in 
+two different genres. 
+import nltk 
+from nltk.corpus import brown, webtext 
+# Correct Brown corpus categories 
+print(brown.words (categories= 'news'))
+
+
+ 
+4. Read in the texts of the ** State of the Union ** addresses, using the ** 
+state_union ** corpus reader. Count occurrences of ** 
+men,** women, and people ** in each document. What has happened to the usage of 
+these words over time?** 
+import nltk 
+from nltk.corpus import state_union 
+# Download corpus if needed 
+nltk.download ('state_union' ) 
+cfd = nltk.ConditionalFreqDist ( 
+(target, fileid[:4]) 
+for fileid in state_union.fileids () 
+for w in state_union.words (fileid) 
+for target in ['men', 'women', 'people' ] 
+if w.lower ().startswith (target) 
+) 
+cfd.plot ()
+
+
+
+ 
+5. Investigate the holonym-meronym relations for some nouns. Remember that 
+there are three kinds of holonym-meronym relation,so you need to use: ** 
+member_meronyms(), part_meronyms(), substance_meronyms(), member_holonyms(), 
+part_holonyms(),and ** substance_holonyms() . meronym- part holonym-whole 
+import nltk 
+nltk.download ('wordnet' ) 
+from nltk.corpus import wordnet as wn 
+computer = wn.synset ('computer.n.01' ) 
+print(computer.part_meronyms ()) 
+print(computer.part_holonyms ()) 
+print() 
+people = wn.synset ('people.n.01' ) 
+print(people.member_meronyms ()) 
+print(people.member_holonyms ()) 
+print() 
+paper = wn.synset ('paper.n.01' ) 
+print(paper.substance_meronyms ()) 
+
+
+8. Define a conditional frequency distribution over the Names corpus that 
+allows you to see which initial letters are more frequent for males vs. females 
+import nltk 
+nltk.download ('names') 
+names = nltk.corpus.names 
+cfd = nltk.ConditionalFreqDist ( 
+(fileid, name[0]) 
+for fileid in names.fileids () 
+for name in names.words (fileid)) 
+cfd.plot () 
+
+
+
+##Pick a pair of texts and study the differences between them, in terms of 
+vocabulary, vocabulary richness, genre, etc. Can you find pairs 
+of words which have quite different meanings across the two texts, such as ** 
+monstrous ** in ** Moby Dick ** and in ** Sense and 
+Sensibility **? 
+
+news_text = brown.words (categories= 'news') 
+romance_text = brown.words (categories= 'romance' ) 
+print("Vocabulary of news:  " , len(set(news_text ))) 
+print("Vocabulary of romance:" , len(set(romance_text ))) 
+print("---------------------------" ) 
+print("Vocabulary richness of news:\t" , len(set(news_text )) / len(news_text 
+)) 
+print("Vocabulary richness of romance:\t" , len(set(romance_text )) / 
+len(romance_text )) 
+print("------------------------------------------------- ---") 
+print("'Address' in news:" ) 
+nltk.Text (news_text ).similar ('address' ) 
+print() 
+print("'Address' in romance:" ) 
+nltk.Text (romance_text ).similar ('address' ) 
+
+
+###Investigate the table of modal distributions and look for other patterns. 
+Try to explain them in terms of your own impressionistic understanding of the 
+different genres. Can you find other closed classes of words that exhibit 
+significant differences across different genres? 
+
+# the code is a bit different from that in the boo k 
+# because I convert the words to lower case 
+modals = ['can', 'could', 'may', 'might', 'must', 'will'] 
+cfd = nltk.ConditionalFreqDist ( 
+(genre, word.lower ())                                               
+# to count the Uppercased words as well, or 
+for genre in brown.categories () 
+for word in brown.words (categories=genre )) 
+genres = ['news', 'religion' , 'hobbies' , 'science_fiction' , 'romance' , 
+'humor']         # genres = brown.categories() 
+cfd.tabulate (conditions=genres , samples=modals ) 
+
+
+###The CMU Pronouncing Dictionary contains multiple pronunciations for certain 
+words. How many distinct words does it contain? What fraction of words in this 
+dictionary have more than one possible pronunciation? 
+
+import nltk 
+nltk.download ('cmudict' ) 
+# entries = nltk.corpus.cmudict.entries()to count distinct, use dict() rather 
+than entries () 
+prondict = nltk.corpus.cmudict. dict() 
+print('Distinct words:' , len(prondict )) 
+# count words in the dictionary that have more tha n one possible pronunciation 
+# iterate over the dict and find those whose value s' length is greater than 1 
+wordPron = 0 
+for key in prondict : 
+if len(prondict [key]) > 1: 
+wordPron += 1 
+print('Fractions of words with more than one possible pr onunciation:' , 
+wordPron / len(prondict )) 
+
+
+
+### What percentage of noun synsets have no hyponyms? You can get all noun 
+synsets using wn.all_synsets('n'). 
+noun_synsets = len(list(wn.all_synsets ('n')))               # the number of 
+noun synsets 
+cnt = 0                                                     # counter for noun 
+synsets with no hyponyms 
+for synset in wn.all_synsets ('n'): 
+if (synset.hyponyms () == []): 
+cnt += 1 
+print(cnt / noun_synsets )
+
+ 
+####Write a program to find all words that occur at least three times in the 
+Brown Corpus. 
+import nltk 
+from nltk.corpus import brown 
+from nltk import FreqDist 
+# Download Brown corpus if needed 
+nltk.download ('brown') 
+wordSet = []   # create an empty list 
+# Frequency distribution for words in Brown Corpus 
+fdist = FreqDist (w.lower() for w in brown.words () if w.isalpha ()) 
+# Iterate through the samples 
+for sample in fdist: 
+if fdist[sample] >= 3: 
+wordSet.append (sample) 
+print(wordSet) 
+
+
+
+### Write a program to generate a table of lexical diversity scores (i.e. 
+token/type ratios), as we saw in 1.1. Include the full set of Brown Corpus 
+genres ( nltk.corpus.brown.categories() ). Which genre has the lowest diversity 
+(greatest number of tokens per type)? Is this what you would have expected? 
+for category in brown.categories (): 
+tokens = len(brown.words (categories=category )) 
+types = len(set(brown.words (categories=category ))) 
+diversity = types / tokens 
+# the computation of diversity in the second versi on of the book seems to 
+be different to that in th e first version 
+# I just use the second version's calculation form ula 
+print(category , diversity )  
+
+
+###Write a program to create a table of word frequencies by genre, like the one 
+given in 1 for modals. Choose your own words and try to 
+find words whose presence (or absence) is typical of a genre. Discuss your 
+findings. 
+cfd = nltk.ConditionalFreqDist ( 
+(genre, word) 
+for genre in brown.categories () 
+for word in brown.words (categories=genre )) 
+genres = brown.categories () 
+my_words = ['love', 'like', 'peace', 'hate', 'war', 'fight', 'battle' ] 
+cfd.tabulate (conditions=genres , samples=my_words ) 
+
+
+
+### Zipf's Law: Let ** f(w) ** be the frequency of a word ** w ** in free text. 
+Suppose that all the words of a text are ranked according to their frequency, 
+with the most frequent word first. Zipf's law states that the frequency of a 
+word type is inversely proportional to its rank(i.e. ** f × r = k **, for some 
+constant ** k **). For example, the 50th most common word type should occur 
+three times as frequently as the 150th most common word type. a. Write a 
+function to process a large text and plot word frequency against word rank 
+using pylab.plot. Do you confirm Zipf's law? (Hint: it helps to use a 
+logarithmic scale). What is going on at the extreme ends of the plotted 
+line? b. Generate random text, e.g., using ** random.choice("abcdefg ") **, 
+taking care to include the space character. You will need to ** import random 
+** first. Use the string concatenation operator to accumulate characters into a 
+(very) long string. Then tokenize this string, and generate the Zipf plot as 
+before, and compare the two plots. What do you make of Zipf's Law in the light 
+of this? 
+
+import matplotlib.pyplot as plt 
+def zipf_law (text): 
+fdist = FreqDist ([w.lower() for w in text if w.isalpha ()]) 
+fdist = fdist.most_common ()                                 # sort the 
+frequency distribution 
+# note that it 
+converts the type from dict to list 
+rank = [] 
+freq = [] 
+n = 1                                                       # the variable 
+records the rank 
+for i in range(len(fdist)): 
+freq.append (fdist[i][1])                                # fdist[i][0] 
+is the word 
+fdist[i][1] is the corresponding frequency 
+rank.append (n) 
+n += 1 
+# and 
+# I use matplotlib.pyplot istead, since it seems t hat pylab is discouraged 
+nowadays 
+plt.plot (rank, freq, 'bs') 
+plt.xscale ('log')                                           # set the x 
+axis to log scale 
+# the above two statements are equivalent to: plt. semilogx(rank, freq, 
+'bs') 
+plt.title ("Zipf's law" ) 
+plt.xlabel ('word rank' ) 
+plt.ylabel ('word frequency' ) 
+plt.show () 
+zipf_law (brown.words ()) 
+
+
+
+###The frequency of 1st ranked word is approximately 2 times of the frequency 
+of 2nd ranked word and 7 times of the frequency of 7st 
+ranked word. (Well, the frequency of 3rd to 6th words is a bit high) Generally 
+the Zipf's law applies. 
+def similarities (w1, w2): 
+print('Path similarity:' , w1.path_similarity (w2)) 
+print('Leacock-Chodorow similarity:' , w1.lch_similarity (w2)) 
+print('Wu-Palmer similarity:' , w1.wup_similarity (w2)) 
+
+
+similarities (boy, lad) 
+similarities (fruit,food) 
+
+import nltk 
+from nltk.corpus import udhr 
+def find_language (s): 
+langs = [] 
+for lang in udhr.fileids (): 
+if lang.endswith ('Latin1' ) and s in udhr.words (lang): 
+langs.append (lang) 
+return langs 
+
+import nltk 
+nltk.download ('udhr') 
+find_language ('world') 
+
+
+## from sklearn.feature_extraction.text import TfidfVectorizer 
+d0 = 'Geeks for geeks' 
+d1 = 'Geeks' 
+d2 = 'r2j' 
+string = [d0, d1, d2] 
+tfidf = TfidfVectorizer () 
+result = tfidf.fit_transform (string) 
+tfidf = TfidfVectorizer () 
+result = tfidf.fit_transform (string) 
+result 
+print('\nWord indexes:' ) 
+print(tfidf.vocabulary_ ) 
+print('\ntf-idf value:' ) 
+print(result) 
+print('\ntf-idf values in matrix form:' ) 
+print(result.toarray ()) 
+
+
+import math 
+from collections import Counter 
+# Documents 
+documents = [ 
+"The cat sat on the mat" , 
+"The dog played in the park" , 
+"Cats and dogs are great pets" 
+] 
+# Convert documents into lowercase words 
+docs = [doc.lower ().split() for doc in documents ] 
+# Get all unique terms 
+vocabulary = set() 
+for doc in docs: 
+vocabulary.update (doc) 
+vocabulary = sorted(vocabulary ) 
+# Function to calculate TF 
+def tf(term, document ): 
+return document.count (term) / len(document ) 
+# Function to calculate IDF 
+def idf(term, docs): 
+num_docs_containing_term = 0 
+for doc in docs: 
+if term in doc: 
+num_docs_containing_term += 1 
+return math.log (len(docs) / num_docs_containing_term ) 
+# Calculate TF-IDF 
+for i, doc in enumerate (docs): 
+print("\nDocument" , i + 1) 
+for term in vocabulary : 
+tf_value = tf (term, doc) 
+idf_value = idf (term, docs) 
+tfidf = tf_value * idf_value 
+if tfidf > 0: 
+print(term, ":", round(tfidf, 3)) 
+
+
+
+# Python program to calculate Type Token Ratio (TT R) 
+import nltk 
+nltk.download ('punkt_tab' ) 
+from nltk.tokenize import word_tokenize 
+# Sample text 
+text = "Natural Language Processing is an important area of Artificial 
+Intelligence" 
+# Convert text into tokens 
+tokens = word_tokenize (text) 
+# Count total number of tokens 
+total_tokens = len(tokens) 
+# Count unique words (types) 
+unique_tokens = len(set(tokens)) 
+# Calculate Type Token Ratio 
+ttr = unique_tokens / total_tokens 
+# Print results 
+print("Tokens:" , tokens) 
+print("Total Tokens:" , total_tokens ) 
+print("Unique Tokens:" , unique_tokens ) 
+print("Type Token Ratio (TTR):" , round(ttr, 3)) 
+
+
+### # Install required libraries 
+# pip install PyPDF2 nltk 
+import PyPDF2 
+import nltk 
+from nltk.tokenize import word_tokenize 
+# Download tokenizer 
+nltk.download ('punkt') 
+# Open PDF file 
+pdf_file = open('document.pdf' , 'rb') 
+# Read PDF 
+reader = PyPDF2.PdfReader (pdf_file ) 
+# Extract text from all pages 
+text = "" 
+for page in reader.pages : 
+text += page.extract_text () 
+# Convert text into tokens 
+tokens = word_tokenize (text) 
+# Keep only alphabetic words 
+words = [word.lower () for word in tokens if word.isalpha ()] 
+# Total number of tokens 
+total_tokens = len(words) 
+# Number of unique words (types) 
+unique_tokens = len(set(words)) 
+# Calculate TTR 
+ttr = unique_tokens / total_tokens 
+# Print results 
+print("Total Tokens:" , total_tokens ) 
+print("Unique Tokens:" , unique_tokens ) 
+print("Type Token Ratio (TTR):" , round(ttr, 4)) 
+# Close PDF 
+pdf_file.close()
+
+
+ --------------------------------------------------------------------------- 
+def calculate_ttr (text): 
+# Basic tokenization: lowercase and split by white space 
+tokens = text.lower ().split() 
+if not tokens: 
+return 0 
+# "Types" are the unique words 
+types = set(tokens) 
+# TTR = Number of Types / Number of Tokens 
+return len(types) / len(tokens) 
+sample_text = "The quick brown fox jumps over the lazy dog" 
+print(f"TTR: {calculate_ttr (sample_text )}")
+
+
+ 
+##### 
+import nltk 
+nltk.download ('punkt_tab' ) 
+text1 = "My Name is Dhanasekar" 
+print("Original Text is: " ,text1) 
+# Using Word tokenize 
+# This will tokenize the sentence into words and t hese words will be called 
+tokens 
+tokens1 = nltk.word_tokenize (text1) 
+print("After Using Word Tokenize: " ,tokens1) 
+
+
+#####  
+import nltk 
+nltk.download ('stopwords' ) 
+from nltk import FreqDist 
+def find_50_most_frequent_bigrams (text): 
+bigram = list(nltk.bigrams (text)) 
+fdist = FreqDist (b for b in bigram if b[0].isalpha () and b[1].isalpha () 
+and b[0] not in stopwords.words ('english' 
+) 
+)) 
+return fdist.most_common (50) 
+find_50_most_frequent_bigrams (text1) 
+
+
+#### 
+and b[1] not in stopwords.words ('english' 
+import nltk 
+from nltk import FreqDist 
+from nltk.corpus import stopwords 
+# Download stopwords if not already downloaded 
+nltk.download ('stopwords' ) 
+def find_50_most_frequent_bigrams (text): 
+# Convert stopwords into a set for faster lookup 
+stop_words = set(stopwords.words ('english' )) 
+# Create bigrams 
+bigrams = list(nltk.bigrams (text)) 
+# Filter valid bigrams 
+filtered_bigrams = [ 
+b for b in bigrams 
+if b[0].isalpha () and b[1].isalpha () 
+and b[0].lower() not in stop_words 
+and b[1].lower() not in stop_words 
+] 
+# Frequency distribution 
+fdist = FreqDist (filtered_bigrams ) 
+# Return top 50 
+return fdist.most_common (50) 
+# Example 
+find_50_most_frequent_bigrams (text1)
+
+ 
+####import nltk 
+from collections import Counter 
+nltk.download ('stopwords' ) 
+def top_bigrams (text): 
+fdist = nltk.probability.FreqDist (nltk.bigrams (text)) 
+stopwords = nltk.corpus.stopwords.words ('english' ) 
+top_list = [(x,y) for x,y in fdist.keys () 
+if x.isalpha () and y.isalpha () 
+and x not in stopwords 
+and y not in stopwords ] 
+return top_list 
+text = "The old clock on the mantelpiece ticked..." 
+valid_bigrams = top_bigrams (text.lower ().split()) 
+bigram_counts = Counter (valid_bigrams ) 
+top_50_bigrams = bigram_counts.most_common (50) 
+for bigram, count in top_50_bigrams : 
+print(f"{bigram}: {count}") 
+
+
+##### 
+from collections import Counter 
+import nltk 
+from nltk.tokenize import word_tokenize 
+# Download tokenizer if needed 
+nltk.download ('punkt') 
+# Function to clean and tokenize text 
+def clean_text (text): 
+tokens = word_tokenize (text.lower ()) 
+# Keep only alphabetic words 
+tokens = [word for word in tokens if word.isalpha ()] 
+return tokens 
+# Function to generate trigrams 
+def top_trigrams (text): 
+tokens = clean_text (text) 
+# Create trigrams 
+trigrams = zip(tokens, tokens[1:], tokens[2:]) 
+return list(trigrams ) 
+# Input text 
+text = "Artificial intelligence is transforming the moder n world rapidly." 
+# Generate triagrams 
+print(trigram_counts.most_common(10)) 
+
+
+
+#### 
+from nltk.tokenize import RegexpTokenizer 
+s = "Good morning, The cost of bread is ₹125.15\nin Chennai.  Please buy 
+me\nthree of them.\n\nThanks." 
+tokenizer = RegexpTokenizer (r'\w+|\₹[\d\.]+|\S+' ) 
+tokenizer.tokenize (s) 
+
