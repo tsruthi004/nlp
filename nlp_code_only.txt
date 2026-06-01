@@ -705,3 +705,289 @@ me\nthree of them.\n\nThanks."
 tokenizer = RegexpTokenizer (r'\w+|\₹[\d\.]+|\S+' ) 
 tokenizer.tokenize (s) 
 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+import nltk
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+
+nltk.download('punkt', quiet=True)
+nltk.download('stopwords', quiet=True)
+
+text = """
+Human knowledge and human communication are represented and expressed using language.
+Technologies based on NLP are becoming increasingly widespread.
+For example, handheld computers (PDAs) support predictive text and handwriting recognition.
+Web search engines give access to information locked in unstructured text.
+Machine translation allows us to retrieve texts written in Chinese and read them in Spanish.
+"""
+
+words = word_tokenize(text)
+
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [
+    word for word in words
+    if word.lower() not in stop_words
+]
+
+print("Text after removing stop words:\n")
+
+print(" ".join(filtered_words))
+
+===========================
+import nltk
+
+nltk.download('stopwords', quiet=True)
+nltk.download('book', quiet=True)
+nltk.download('gutenberg', quiet=True)
+
+from nltk.book import text2
+from nltk.corpus import stopwords
+from collections import Counter
+
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [
+    word.lower()
+    for word in text2
+    if word.isalpha() and word.lower() not in stop_words
+]
+
+word_freq = Counter(filtered_words)
+
+top_200 = word_freq.most_common(200)
+
+print("Top 200 Most Frequently Occurring Non-Stopwords:\n")
+
+for word, freq in top_200:
+    print(word, ":", freq)
+
+++++++++++++++++++++++++
+import nltk
+from nltk.corpus import brown
+from collections import Counter
+
+nltk.download('brown', quiet=True)
+
+words = brown.words()
+
+words = [word.lower() for word in words]
+
+word_freq = Counter(words)
+
+result = [
+    word for word, freq in word_freq.items()
+    if freq >= 3
+]
+
+print("Words occurring at least 3 times:\n")
+
+for word in result:
+    print(word)
+
+**************************
+
+#Abarna-25MDT1153
+
+import nltk
+from nltk.corpus import stopwords
+from nltk.probability import FreqDist
+from nltk.book import text5   # Import text5 directly
+
+def find_50_most_frequent_bigrams(text):
+    
+    stop_words_set = set(stopwords.words('english'))
+
+    filtered_bigrams = [
+        (w1.lower(), w2.lower())
+        for w1, w2 in nltk.bigrams(text)
+        if w1.isalpha() and w2.isalpha()
+        and w1.lower() not in stop_words_set
+        and w2.lower() not in stop_words_set
+    ]
+
+    fdist_bigrams = FreqDist(filtered_bigrams)
+
+    return fdist_bigrams.most_common(50)
+
+nltk.download('book', quiet=True)
+nltk.download('stopwords', quiet=True)
+
+print("Top 50 Most Frequently Occurring Non-Stopword Bigrams in text5:\n")
+
+for bigram, count in find_50_most_frequent_bigrams(text5):
+    print(f'{bigram}: {count}')
+
+
+]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
+
+
+import nltk
+from nltk.corpus import brown
+
+nltk.download('brown', quiet=True)
+
+def word_freq(word, section):
+
+    words = brown.words(categories=section)
+
+    words = [w.lower() for w in words]
+
+    frequency = words.count(word.lower())
+
+    return frequency
+
+print("Frequency:", word_freq("news", "news"))
+
+print("Frequency:", word_freq("government", "editorial"))
+
+0000000000000000000000000000000000
+words = ["apple", "orange", "banana", "grapes", "mango"]
+
+words.sort()
+
+print("After using words.sort():")
+
+print(words)
+
+words2 = ["apple", "orange", "banana", "grapes", "mango"]
+
+new_words = sorted(words2)
+
+print("\nOriginal list after using sorted():")
+
+print(words2)
+
+print("\nNew sorted list:")
+
+print(new_words)
+
+lllllllllllllllllllllllllllllllllll
+
+import nltk
+from nltk.stem import PorterStemmer, LancasterStemmer
+from nltk.tokenize import word_tokenize
+
+nltk.download('punkt', quiet=True)
+
+text = "The students are studying machines, playing games, and writing assignments regularly."
+
+# Tokenize the text
+words = word_tokenize(text)
+
+# Create stemmer objects
+porter = PorterStemmer()
+lancaster = LancasterStemmer()
+
+print("Original Word\tPorter Stemmer\tLancaster Stemmer")
+print("-" * 50)
+
+# Apply stemming
+for word in words:
+
+    porter_stem = porter.stem(word)
+
+    lancaster_stem = lancaster.stem(word)
+
+    print(word, "\t\t", porter_stem, "\t\t", lancaster_stem)
+
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+
+import nltk
+from nltk.corpus import wordnet as wn
+
+nltk.download('wordnet', quiet=True)
+
+noun1 = wn.synset('car.n.01')
+
+noun2 = wn.synset('bus.n.01')
+
+noun_similarity = noun1.wup_similarity(noun2)
+
+print("Noun Similarity")
+
+print("Words: car and bus")
+
+print("Wu-Palmer Similarity:", noun_similarity)
+
+verb1 = wn.synset('run.v.01')
+
+verb2 = wn.synset('walk.v.01')
+
+verb_similarity = verb1.path_similarity(verb2)
+
+print("\nVerb Similarity")
+
+print("Words: run and walk")
+
+print("Path Similarity:", verb_similarity)
+
+
+}}}}}}}}}}}}}}}}}}}}}}}}}}}
+
+import nltk
+from nltk.corpus import wordnet as wn
+
+nltk.download('wordnet', quiet=True)
+
+sentence = "People travel by train, bus, car and airplane during holidays"
+
+context_words = sentence.lower().split()
+
+travel_synsets = wn.synsets("travel")
+
+print("Synsets of 'travel':\n")
+
+for ts in travel_synsets:
+
+    print("Travel Synset:", ts.name())
+
+    print("-" * 50)
+
+    for word in context_words:
+
+        word_synsets = wn.synsets(word)
+
+        for ws in word_synsets:
+
+            similarity = ts.path_similarity(ws)
+
+            if similarity is not None:
+
+                print("travel ↔", word)
+
+                print("Similarity:", similarity)
+
+    print("\n")
+
+
+M<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+import nltk
+from nltk.corpus import wordnet as wn
+
+nltk.download('wordnet', quiet=True)
+
+words = ["congress", "department", "council"]
+
+for word in words:
+
+    print("\nWord:", word)
+
+    print("-" * 40)
+
+    synsets = wn.synsets(word)
+
+    for syn in synsets:
+
+        print("Definition:", syn.definition())
+
+        examples = syn.examples()
+
+        if examples:
+
+            print("Example:", examples)
+
+        print()
