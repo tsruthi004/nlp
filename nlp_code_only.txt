@@ -991,3 +991,24 @@ for word in words:
             print("Example:", examples)
 
         print()
+
+
+
+
+
+????????????????????????????????/
+1. Write a program to remove stop words from a given text.
+Text: Most human knowledge and most human communication is represented and expressed using language. Technologies based on NLP are becoming increasingly widespread. For example, handheld computers (PDAs) support predictive text and handwriting recognition; web search engines give access to information locked up in unstructured text; machine translation allows us to retrieve texts written in Chinese and read them in Spanish. By providing more natural human-machine interfaces, and more sophisticated access to stored information, language processing has come to play a central role in the multilingual information society Most human knowledge and most human communication is represented and expressed using
+language. Technologies based on NLP are becoming increasingly widespread.
+2. Write a function that finds the 200 most frequently occurring words of a text that are non-stopwords. Test your code from text2 in nltk book
+3. Write a program to find all words that occur at least three times in the Brown
+Corpus.
+4. Write a program to print the 50 most frequent bigrams (pairs of adjacent words) of a text, omitting bigrams that contain stopwords. Test your code from text5 in nltk book
+5. Write a function word_freq() that takes a word and the name of a section of the Brown Corpus as arguments, and computes the frequency of the word in that section of the corpus.
+6. Create a variable words containing a list of words. Experiment with
+words.sort() and sorted(words). What is the difference?
+7. Use the Porter Stemmer to normalize 15 tokenized text, calling the stemmer
+on each word. Do the same thing with the Lancaster Stemmer, and see if you observe any differences.
+8. Write a Python program to compare the similarity of (i) two given nouns (ii) two given verbs (use different similarity).
+9. Write a Python program to find the definition and examples of a given words congress, Department, council using WordNet.
+10. compute the WordNet similarity between all synsets of the word travel and all synsets of the words in its context.
