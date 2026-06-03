@@ -1,0 +1,498 @@
+1.Various activation function
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set()
+
+X = np.array([3.5,0.35,3.5,-2.0,1.5,-0.7])
+
+w_init = -1
+b_init = 2
+
+def sigmoid(a):
+    return 1/(1+np.exp(-a))
+
+def relu(a):
+    return np.maximum(0,a)
+
+def tanh(a):
+    return np.tanh(a)
+
+def leaky_relu(a,alpha=0.01):
+    return np.where(a>0,a,alpha*a)
+
+def softplus(x):
+    return np.log1p(np.exp(x))
+
+def softmax(a):
+    exp_a = np.exp(a-np.max(a))
+    return exp_a/np.sum(exp_a)
+
+activations = {
+    "Sigmoid" : sigmoid,
+    "ReLU" : relu,
+    "Tanh" : tanh,
+    "Leaky ReLU" : leaky_relu, 
+    "Softplus" : softplus,
+    "Softmax" : softmax
+}
+
+activation_function = sigmoid
+
+print("Activation Outputs:\n")
+
+for x in X:
+    a = w_init * x + b_init
+    h = activation_function(a)
+    print(f"Input: {x:5.2f} Output: {h:.4f}")
+
+softmax_output = softmax(w_init * X + b_init)
+
+print("\nSoftmax Output:")
+print(softmax_output)
+
+a_values = np.linspace(-5,5,200)
+
+plt.figure(figsize=(12,10))
+
+for i,(name,func) in enumerate(activations.items(),1):
+    plt.subplot(3,2,i)
+    output = func(a_values)
+    plt.plot(a_values,output,linewidth=2)
+    plt.title(name)
+    plt.xlabel("Input")
+    plt.ylabel("Output")
+    plt.grid(True)
+plt.tight_layout()
+plt.show()
+
+
+
+2.
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set()
+
+subject1 = np.array([78, 85, 92, 66, 74, 81, 69, 88, 91, 73])
+subject2 = np.array([88, 79, 95, 70, 68, 84, 77, 90, 86, 72])
+subject3 = np.array([90, 82, 89, 72, 76, 80, 85, 87, 93, 78])
+
+print("Marks of 3 Subjects:\n")
+
+for i in range(10):
+    print(f"Student {i+1}: "
+          f"Subject1 = {subject1[i]}, "
+          f"Subject2 = {subject2[i]}, "
+          f"Subject3 = {subject3[i]}")
+
+w_init = -1
+b_init = 2
+
+def sigmoid(a):
+    return 1 / (1 + np.exp(-a))
+
+def relu(a):
+    return np.maximum(0, a)
+
+def tanh(a):
+    return np.tanh(a)
+
+def leaky_relu(a, alpha=0.01):
+    return np.where(a > 0, a, alpha * a)
+
+def softplus(x):
+    return np.log1p(np.exp(x))
+
+def softmax(a):
+    exp_a = np.exp(a - np.max(a))
+    return exp_a / np.sum(exp_a)
+
+activations = {
+    "Sigmoid": sigmoid,
+    "ReLU": relu,
+    "Tanh": tanh,
+    "Leaky ReLU": leaky_relu,
+    "Softplus": softplus,
+    "Softmax": softmax
+}
+
+activation_function = sigmoid
+
+X = subject1 / 100   
+
+print("\nActivation Outputs:\n")
+
+for x in X:
+    a = w_init * x + b_init
+    h = activation_function(a)
+    print(f"Input: {x:.2f} Output: {h:.4f}")
+
+softmax_output = softmax(w_init * X + b_init)
+
+print("\nSoftmax Output:")
+print(softmax_output)
+
+a_values = np.linspace(-5, 5, 200)
+
+plt.figure(figsize=(12, 10))
+
+for i, (name, func) in enumerate(activations.items(), 1):
+    plt.subplot(3, 2, i)
+    output = func(a_values)
+    plt.plot(a_values, output, linewidth=2)
+    plt.title(name)
+    plt.xlabel("Input")
+    plt.ylabel("Output")
+    plt.grid(True)
+
+plt.tight_layout()
+plt.show()
+
+
+
+1.AND gate(2 inputs)
+import numpy as np
+def mccullochAND(inp):
+    weights = np.array([1,1])
+    threshold = 2
+    output = []
+    for i in inp:
+        dot_prod = np.dot(i,weights)
+        if dot_prod >= threshold:
+            output.append(1)
+        else:
+            output.append(0)
+    return output
+inputs = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+print(mccullochAND(inputs))
+
+
+2.OR gate(2 inputs)
+def mccullochOR(inp):
+    weights = np.array([1, 1])
+    threshold = 1
+    output = []
+    for i in inp:
+        dot_prod = np.dot(i, weights)
+        if dot_prod >= threshold:
+            output.append(1)
+        else:
+            output.append(0)
+    return output
+inputs = np.array([
+    [0, 0],
+    [0, 1],
+    [1, 0],
+    [1, 1]
+])
+print(mccullochOR(inputs))
+
+
+3.XOR(2 inputs)
+def mccullochXOR(inp):
+
+    output = []
+
+    for x1, x2 in inp:
+        or_gate = 1 if (x1 + x2) >= 1 else 0
+        nand_gate = 1 if (x1 + x2) < 2 else 0
+        xor_out = 1 if (or_gate + nand_gate) >= 2 else 0
+
+        output.append(xor_out)
+    return output
+print(mccullochXOR(inputs))
+
+
+
+4.AND NOT(2 inputs)
+import numpy as np
+def mccullochANDNOT(inp):
+
+    weights = np.array([1, -1])
+    threshold = 1
+
+    output = []
+
+    for i in inp:
+        dot_prod = np.dot(i, weights)
+        if dot_prod >= threshold:
+            output.append(1)
+        else:
+            output.append(0)
+    return output
+
+inputs = np.array([
+    [0,0],
+    [0,1],
+    [1,0],
+    [1,1]
+])
+print(mccullochANDNOT(inputs))
+
+
+
+import numpy as np
+def AND3(inp):
+    w = np.array([1,1,1])
+    threshold = 3
+    
+    output = []
+    
+    for x in inp:
+        if np.dot(x, w) >= threshold:
+            output.append(1)
+        else:
+            output.append(0)
+    
+    return output
+
+print("AND3:", AND3(inputs))
+inputs = np.array([
+    [0,0,0],
+    [0,0,1],
+    [0,1,0],
+    [0,1,1],
+    [1,0,0],
+    [1,0,1],
+    [1,1,0],
+    [1,1,1]
+])
+
+
+6.OR(3 inputs)
+def OR3(inp):
+    w = np.array([1,1,1])
+    threshold = 1
+    
+    output = []
+    
+    for x in inp:
+        if np.dot(x, w) >= threshold:
+            output.append(1)
+        else:
+            output.append(0)
+    
+    return output
+inputs = np.array([
+    [0,0,0],
+    [0,0,1],
+    [0,1,0],
+    [0,1,1],
+    [1,0,0],
+    [1,0,1],
+    [1,1,0],
+    [1,1,1]
+])
+print("OR3:", OR3(inputs))
+
+
+7.AND NOT(3 inputs)
+def ANDNOT3(inp):
+    w = np.array([1,-1,-1])
+    threshold = 1
+    
+    output = []
+    
+    for x in inp:
+        if np.dot(x, w) >= threshold:
+            output.append(1)
+        else:
+            output.append(0)
+    
+    return output
+inputs = np.array([
+    [0,0,0],
+    [0,0,1],
+    [0,1,0],
+    [0,1,1],
+    [1,0,0],
+    [1,0,1],
+    [1,1,0],
+    [1,1,1]
+])
+print("ANDNOT3:", ANDNOT3(inputs))
+
+
+
+8.XOR(3 inputs)
+def XOR3(inp):
+    output = []
+    
+    for x in inp:
+        if sum(x) % 2 == 1:
+            output.append(1)
+        else:
+            output.append(0)
+    
+    return output
+inputs = np.array([
+    [0,0,0],
+    [0,0,1],
+    [0,1,0],
+    [0,1,1],
+    [1,0,0],
+    [1,0,1],
+    [1,1,0],
+    [1,1,1]
+])
+print("XOR3:", XOR3(inputs))
+
+
+9.#hebbian
+import numpy as np
+x = np.array([1,-1,1])
+w= np.array([0.0,0.0,0.0])
+y=1
+print("Initial weights:",w)
+for i in range(len(x)):
+    w[i] = w[i]+x[i] *y
+print("Updated weights:",w)
+
+
+
+
+10. #perceptron
+import numpy as np
+x = np.array([1,1])
+target =1
+w = np.array([0.2,-0.1])
+b =1
+lr = 0.1
+net = np.dot(x,w)+ b
+if net >= 0:
+    v=1
+else:
+    y= -1
+w = w + lr * (target - y) * x
+print("Output:",y)
+print("Updated weights:",w)
+
+
+
+11. #delta
+
+x=np.array([1,0.5])
+target = 1
+w = np.array([0.1,0.2])
+lr = 0.1
+y = np.dot(x,w)
+error = target -y
+w = w + lr * error * x
+print("actual outputs:",y)
+print("Error:",error)
+print("Updated weights:",w)
+
+
+
+
+1.AND gate 
+import numpy as np 
+X = np.array([[0,0],[0,1],[1,0],[1,1]]) 
+y = np.array([0,0,0,1]) 
+weights = np.zeros(2) 
+bias = 0 
+learning_rate = 0.1 
+epochs = 5 
+def step_function(x): 
+    if x >= 0: 
+        return 1 
+    else: 
+        return 0 
+for epoch in range(epochs): 
+    print(f"\nEpoch {epoch+1}") 
+    for i in range(len(X)): 
+        net_input = np.dot(X[i] ,weights)+bias 
+        y_pred = step_function(net_input) 
+        error = y[i] - y_pred 
+        weights = weights + learning_rate * error * X[i] 
+        bias = bias + learning_rate * error 
+        print("Input:",X[i], 
+              "Target:",y[i], 
+              "Predicted:",y_pred, 
+              "Error:",error) 
+    print("\nFinal weights:",weights) 
+    print("Final Bias:",bias) 
+    print("\nTesting Perception") 
+    for i in range(len(X)): 
+        net_input = np.dot(X[i],weights) + bias 
+        output = step_function(net_input) 
+        print("Input:", X[i],"Output:",output) 
+
+
+
+2.OR gate 
+import numpy as np 
+X = np.array([[0,0], 
+              [0,1], 
+              [1,0], 
+              [1,1]]) 
+y = np.array([0,1,1,1]) 
+weights = np.zeros(2) 
+bias = 0 
+learning_rate = 0.1 
+epochs = 5 
+def step_function(x): 
+    if x >= 0: 
+        return 1 
+    else: 
+        return 0 
+for epoch in range(epochs): 
+    print(f"\nEpoch {epoch+1}") 
+    for i in range(len(X)): 
+        net_input = np.dot(X[i], weights) + bias 
+        y_pred = step_function(net_input) 
+        error = y[i] - y_pred 
+        weights = weights + learning_rate * error * X[i] 
+        bias = bias + learning_rate * error 
+        print("Input:", X[i], 
+              "Target:", y[i], 
+              "Predicted:", y_pred, 
+              "Error:", error) 
+    print("\nFinal weights:", weights) 
+    print("Final Bias:", bias) 
+print("\nTesting Perceptron") 
+for i in range(len(X)): 
+    net_input = np.dot(X[i], weights) + bias 
+    output = step_function(net_input) 
+    print("Input:", X[i], "Output:", output) 
+
+
+3.AND NOT gate 
+y = np.array([0,0,1,0]) 
+weights = np.zeros(2) 
+bias = 0 
+learning_rate = 0.1 
+epochs = 5 
+def step_function(x): 
+    if x >= 0: 
+        return 1 
+    else: 
+        return 0 
+for epoch in range(epochs): 
+    print(f"\nEpoch {epoch+1}") 
+    for i in range(len(X)): 
+        net_input = np.dot(X[i], weights) + bias 
+        y_pred = step_function(net_input) 
+        error = y[i] - y_pred 
+        weights = weights + learning_rate * error * X[i] 
+        bias = bias + learning_rate * error 
+        print("Input:", X[i], 
+              "Target:", y[i], 
+              "Predicted:", y_pred, 
+              "Error:", error) 
+    print("\nWeights:", weights) 
+    print("Bias:", bias) 
+print("\nTesting Perceptron") 
+for i in range(len(X)): 
+net_input = np.dot(X[i], weights) + bias 
+output = step_function(net_input) 
+print("Input:", X[i], "Output:", output) 
+
